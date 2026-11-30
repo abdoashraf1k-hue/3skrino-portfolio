@@ -4,7 +4,7 @@ Running log for the final-polish autopilot run (started 2026-11-25). A fresh ses
 "Continue from AUTOPILOT.md": read **Status / next** first.
 
 ## Status / next
-_Paused 2026-11-25 at Abdo's request. Everything is committed, pushed and live (last code deploy `99d8aee`)._
+_2026-11-30: scroll-lag pass (see "Scroll performance pass" below) committed, pushed and deployed. Next-list items 1 (idle loops: partly) and 2 (homepage jank) were worked on in that pass._
 
 - [x] Phase 0: tools
 - [x] Phase 1: the chosen pack hero works on phones and tablets. Shipped in `f057742` and verified live: the test matrix passed 439/440 (the one failure is a cache-timing artifact in the test) and the touch checks passed 10/10.
@@ -95,6 +95,37 @@ _(newest last)_
 - **CLS:** 0 everywhere, except a one-off 0.365 on desktop `/vertical-cuts` in one crawl that didn't reproduce in three later runs. Keep watching it.
 - ¹ **Phone homepage:** before, it was the Genesis WebGL fallback; now it's the chosen pack hero (Breaking News). The remaining cost is the homepage sections plus the idle loops (see Next).
 - **Idle cost on every page (not fixed yet):** ~2,400 rAF calls per 5 idle seconds on `/about` (phone profile).
+
+## Scroll performance pass (2026-11-30)
+Measured locally, production builds of `4a7230d` (before) and this pass (after), same machine, same scripts, `/media/**` blocked.
+
+| Metric (home page) | Before | After |
+|---|---|---|
+| Desktop wheel scroll, dropped frames (1440×900, ×2 CPU, `scrollbench.cjs`) | 91% | 15% |
+| Desktop scroll p95 frame time | 55.7 ms | 34.7 ms |
+| Phone scroll, dropped frames (390×844 @3x, ×4 CPU, rAF-driven scrollBy) | 99.6% | 69% |
+| Phone scroll long tasks | 255 | 11 |
+| Lighthouse mobile (5 interleaved runs, median): score / TBT / main-thread | 57 / 728 ms / 7.6 s | 72 / 204 ms / 4.9 s |
+| Lighthouse desktop: score / TBT / main-thread | 92 / 35 ms / 2.0 s | 93 / 32 ms / 1.4 s |
+| LCP mobile / desktop | 6.1 s / 1.7 s | 6.1 s / 1.7 s (unchanged: hero thumbnail + iframe assets) |
+| CLS | 0 | 0 |
+| Page weight (Lighthouse) | 1.67 MB | 1.66 MB |
+| Videos loaded on first paint | 0 | 0 |
+
+Root causes, biggest first, and fixes:
+1. **~90 Reveal ScrollTriggers** re-checked synchronously on every scroll event (2.4 s of JS per scroll). `Reveal` now uses one shared IntersectionObserver (`lib/reveal-observer.ts`), same tween and same "top 88%" line; its root reaches far above the viewport so elements skipped by a jump still reveal.
+2. **Every bento tile was a compositor layer at rest** (`will-change` + 3D perspective, ~45 tiles with blurred badges). Tiles now get the 3D transform only while tilting (`[data-tilt]`), `isolation:isolate` keeps the stacking context. Off-screen tiles skip rendering: `.bento-cell { content-visibility:auto; contain-intrinsic-size:auto 0px }` (verified identical page height and tile rects at 1440/768/390).
+3. **Hover churn while wheeling**: cards sliding under a resting pointer started zoom/glow/sweep transitions every frame. `html[data-wheeling] main { pointer-events:none }` for 150 ms after the last wheel tick (fine pointers only).
+4. **Per-frame layout reads**: `window.scrollY`/`innerHeight`/`getBoundingClientRect` in nav, timecode, velocity, section progress, viewport tracker. Now `lib/scroll-y.ts` (one read per scroll event) and `lib/page-boxes.ts` (section geometry cached until the layout changes). Timecode writes its text node instead of replacing it.
+5. **Section rail / back-to-top ring** restarted a 200 ms CSS transition every frame and re-rendered React per frame. Now one shared section store (`lib/sections.ts`, React updates only on discrete changes) + JS easing (`lib/smooth.ts`). The nav progress spring is fed from that store instead of framer's `useScroll`.
+6. **Infinite loops off screen**: featured-card border (custom-property animation, main thread), category gradients, marquee: paused while off screen (`OffscreenPause`).
+7. **Film grain** generated ~81k random pixels per draw; now 8 pre-rendered frames picked at random (same fps, opacity, blend).
+8. **Hover previews** start after a 120 ms rest and never mid-scroll (`lib/hover-intent.ts`); the `<video>` is emptied and unmounted when its card leaves the screen.
+9. Smaller: cursor ring stops writing styles once settled; time-remap skipped on touch-only devices; ⌘K palette (fuse.js + all projects) code-split, loaded on idle or first use.
+
+Not changed (would alter the look): the 4px backdrop blur on card number badges (~9 points of desktop dropped frames), hero pack assets (`abdo-teal.webp`/`abdo-natural.webp`, 1600², ~510 KB each: the mobile LCP bottleneck).
+
+New scripts: `scrollbench.cjs` (frames/trace during a real scroll; `CSS=` env for kill-switch experiments, `REDUCED=1`), `scrollprofile.cjs`, `scrollcallbacks(-mobile).cjs`, `forced.cjs`, `stylerecalc.cjs`, `lh.cjs`, `lh-ab.cjs`, `verify-scroll-perf.cjs` (24 functional checks).
 
 ## Removed
 | What | Where it lived | How to restore |
