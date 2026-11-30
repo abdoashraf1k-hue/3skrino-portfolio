@@ -1,6 +1,6 @@
 "use client";
 
-import { OPEN_PALETTE } from "@/components/ui/CommandPalette";
+import { OPEN_PALETTE } from "@/lib/palette-events";
 import { toggleAmbientMuted, useAmbientAvailable, useAmbientMuted } from "@/lib/hero-ambient";
 import { cn } from "@/lib/utils";
 

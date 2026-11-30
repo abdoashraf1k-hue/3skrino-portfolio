@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { scrollToTarget } from "@/lib/scroll";
-import { useSectionProgress } from "@/lib/sections";
+import { useSectionFrame, useSectionProgress } from "@/lib/sections";
+import { createSmoother } from "@/lib/smooth";
 import { cn, pad } from "@/lib/utils";
 
 const R = 19;
@@ -13,8 +15,20 @@ const C = 2 * Math.PI * R;
  * Click to glide back to the top.
  */
 export default function ScrollTop() {
-  const { sections, active, page } = useSectionProgress();
-  const shown = page > 0.5;
+  const { sections, active, pastHalf: shown } = useSectionProgress();
+  // The ring follows scroll without a React render: eased (as its 200ms transition did) and
+  // written straight to the circle.
+  const ring = useRef<SVGCircleElement>(null);
+  const smoother = useRef<ReturnType<typeof createSmoother> | null>(null);
+  useEffect(() => {
+    const s = createSmoother(([page = 0]) => ring.current?.setAttribute("stroke-dashoffset", String(C * (1 - page))));
+    smoother.current = s;
+    return () => {
+      s.stop();
+      smoother.current = null;
+    };
+  }, []);
+  useSectionFrame((f) => smoother.current?.set([f.page]));
   const label = active >= 0 && sections[active] ? sections[active].label : "Top";
 
   return (
@@ -41,8 +55,10 @@ export default function ScrollTop() {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeDasharray={C}
-          strokeDashoffset={C * (1 - page)}
-          className="text-accent transition-[stroke-dashoffset] duration-200"
+          ref={ring}
+          // Rendered once as empty; from then on the smoother owns the attribute (React never rewrites a constant).
+          strokeDashoffset={C}
+          className="text-accent"
         />
       </svg>
       <span className="relative h-4 overflow-hidden font-mono text-[10px] leading-4 tabular-nums">

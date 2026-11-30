@@ -1,8 +1,15 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { scrollToTarget } from "@/lib/scroll";
-import { useSectionProgress } from "@/lib/sections";
+import { currentSectionFrame, useSectionFrame, useSectionProgress, type SectionFrame } from "@/lib/sections";
+import { createSmoother } from "@/lib/smooth";
 import { cn, pad } from "@/lib/utils";
+
+/** Fill of tick `i` (0..1): full once read, partial through the current section. */
+function fillFor(i: number, f: SectionFrame): number {
+  return i < f.active ? 1 : i === f.active ? f.within : 0;
+}
 
 /**
  * A thin vertical rail on the right edge: one tick per page section, the
@@ -10,7 +17,25 @@ import { cn, pad } from "@/lib/utils";
  * and reveals the section names; ticks jump to their section. Desktop only.
  */
 export default function SectionRail() {
-  const { sections, active, within } = useSectionProgress();
+  const { sections, active } = useSectionProgress();
+  // The fills follow scroll without re-rendering the rail: eased (as their 200ms transition did)
+  // and written straight to the DOM.
+  const fills = useRef<(HTMLSpanElement | null)[]>([]);
+  const smoother = useRef<ReturnType<typeof createSmoother> | null>(null);
+  useEffect(() => {
+    const s = createSmoother((values) => {
+      values.forEach((v, i) => {
+        const el = fills.current[i];
+        if (el) el.style.transform = `scaleY(${v})`;
+      });
+    });
+    smoother.current = s;
+    return () => {
+      s.stop();
+      smoother.current = null;
+    };
+  }, []);
+  useSectionFrame((f) => smoother.current?.set(sections.map((_, i) => fillFor(i, f))));
   if (sections.length < 3) return null;
 
   return (
@@ -21,7 +46,6 @@ export default function SectionRail() {
       <ol className="flex flex-col items-end gap-1.5 rounded-full py-2 pl-3 pr-1 transition-[background-color] duration-500 group-hover/rail:bg-bg/70 group-focus-within/rail:bg-bg/70 group-hover/rail:backdrop-blur">
         {sections.map((s, i) => {
           const on = i === active;
-          const done = i < active;
           return (
             <li key={s.id}>
               <button
@@ -48,9 +72,13 @@ export default function SectionRail() {
                     on ? "h-10" : "h-4 group-hover/rail:h-5",
                   )}
                 >
+                  {/* scaleY from the top = the same fill as a % height, without a layout per frame */}
                   <span
-                    className="absolute inset-x-0 top-0 bg-accent transition-[height] duration-200"
-                    style={{ height: `${(done ? 1 : on ? within : 0) * 100}%` }}
+                    ref={(el) => {
+                      fills.current[i] = el;
+                      if (el) el.style.transform = `scaleY(${smoother.current?.current()[i] ?? fillFor(i, currentSectionFrame())})`;
+                    }}
+                    className="absolute inset-0 origin-top bg-accent"
                   />
                 </span>
               </button>

@@ -6,6 +6,7 @@ import { DEFAULT_EASING } from "@/data/cinematic-defaults";
 import { useCinematic } from "@/lib/cinematic";
 import { parseEasing } from "@/lib/easing";
 import { CustomEase, gsap } from "@/lib/gsap";
+import { watchReveal } from "@/lib/reveal-observer";
 
 /** A GSAP ease for a CSS easing (admin → Motion Lab); the stock one stays the registered "reveal". */
 function easeFor(css: string): string {
@@ -63,6 +64,7 @@ export default function Reveal({
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    let tween: gsap.core.Tween | undefined;
     const ctx = gsap.context(() => {
       const targets = split
         ? Array.from(el.querySelectorAll("[data-reveal-split]"))
@@ -70,7 +72,8 @@ export default function Reveal({
           ? Array.from(el.children)
           : el;
       const startBlur = entry === "blur" ? Math.max(blur, 12) : blur;
-      gsap.fromTo(
+      // Paused in its hidden "from" state (fromTo renders it at once) until the element scrolls in.
+      tween = gsap.fromTo(
         targets,
         {
           opacity: 0,
@@ -90,12 +93,18 @@ export default function Reveal({
           stagger: split ? each : stagger ? 0.08 : 0,
           // Hand transforms back to CSS so hover/active utilities keep working.
           clearProps: "transform,filter",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          paused: true,
         },
       );
     }, el);
+    // One shared IntersectionObserver instead of a ScrollTrigger per element (see lib/reveal-observer).
+    // restart(true) plays from the start, delay included.
+    const unwatch = watchReveal(el, () => tween?.restart(true));
 
-    return () => ctx.revert();
+    return () => {
+      unwatch();
+      ctx.revert();
+    };
   }, [stagger, split, each, blur, delay, y, duration, entry, easing]);
 
   return (

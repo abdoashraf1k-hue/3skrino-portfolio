@@ -5,6 +5,8 @@ import { useCinematic, useEffectActive } from "@/lib/cinematic";
 
 const SCALE = 4; // render at 1/4 resolution, upscale via CSS
 const FPS = 12;
+/** Pre-rendered noise frames to pick from. */
+const POOL = 8;
 
 /**
  * Film grain over the whole site. By default its strength is the theme's
@@ -28,9 +30,8 @@ export default function Grain() {
 
     let frame = 0;
     let last = 0;
-    let image: ImageData | null = null;
     let visible = true;
-    let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const start = () => {
       if (!visible || reduced || frame) return;
@@ -40,16 +41,19 @@ export default function Grain() {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
     };
+    // A pool of pre-rendered noise frames: each tick blits a random one (a GPU copy) instead of
+    // generating fresh noise pixel by pixel on the main thread. Picked at random, never the same
+    // twice in a row, so there's no visible loop.
+    let pool: HTMLCanvasElement[] = [];
+    let shown = -1;
 
-    const resize = () => {
-      canvas.width = Math.ceil(window.innerWidth / SCALE);
-      canvas.height = Math.ceil(window.innerHeight / SCALE);
-      image = ctx.createImageData(canvas.width, canvas.height);
-      draw();
-    };
-
-    const draw = () => {
-      if (!image) return;
+    const noiseFrame = (w: number, h: number) => {
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      const cx = c.getContext("2d");
+      if (!cx) return c;
+      const image = cx.createImageData(w, h);
       const data = image.data;
       for (let i = 0; i < data.length; i += 4) {
         const v = (Math.random() * 255) | 0;
@@ -58,7 +62,27 @@ export default function Grain() {
         data[i + 2] = v;
         data[i + 3] = 255;
       }
-      ctx.putImageData(image, 0, 0);
+      cx.putImageData(image, 0, 0);
+      return c;
+    };
+
+    const resize = () => {
+      const w = Math.ceil(window.innerWidth / SCALE);
+      const h = Math.ceil(window.innerHeight / SCALE);
+      // Phones fire resize as the URL bar slides in and out while scrolling; only rebuild for a real change.
+      if (pool.length && w === canvas.width && h === canvas.height) return;
+      canvas.width = w;
+      canvas.height = h;
+      pool = Array.from({ length: POOL }, () => noiseFrame(canvas.width, canvas.height));
+      draw();
+    };
+
+    const draw = () => {
+      if (!pool.length) return;
+      let next = (Math.random() * pool.length) | 0;
+      if (next === shown) next = (next + 1) % pool.length;
+      shown = next;
+      ctx.drawImage(pool[next], 0, 0);
       // Dust: a few dark specks and the odd hair, different every frame.
       const dust = tune.current.dust;
       if (dust > 0) {

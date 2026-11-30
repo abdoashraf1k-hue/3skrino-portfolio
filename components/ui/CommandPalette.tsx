@@ -10,12 +10,11 @@ import { projectHref, projects } from "@/data/projects";
 import { navLinks } from "@/data/site";
 import { readStoredKey } from "@/lib/admin/client-api";
 import { uiSound } from "@/lib/cinematic";
+import { OPEN_PALETTE } from "@/lib/palette-events";
 import { tick, toggleSound, useSoundEnabled } from "@/lib/sound";
 import { toggleTheme, useTheme } from "@/lib/theme";
 import { cn, EASE_OUT } from "@/lib/utils";
 
-/** Anything can open the palette with `window.dispatchEvent(new Event(OPEN_PALETTE))`. */
-export const OPEN_PALETTE = "3skrino:palette";
 
 type Group = "Pages" | "Categories" | "Projects" | "Actions";
 type Item = {
@@ -30,7 +29,8 @@ type Item = {
 
 const GROUP_ORDER: Group[] = ["Actions", "Pages", "Categories", "Projects"];
 
-export default function CommandPalette() {
+/** Loaded on demand by PaletteLauncher; `openOnMount` when a Ctrl/⌘+K or search click is what loaded it. */
+export default function CommandPalette({ openOnMount = false, onReady }: { openOnMount?: boolean; onReady?: () => void }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -54,6 +54,16 @@ export default function CommandPalette() {
     uiSound("notification");
     tick(520);
   }, []);
+
+  // The keypress / click that loaded the palette: open it now.
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!openOnMount || opened.current) return;
+    opened.current = true;
+    show();
+  }, [openOnMount, show]);
+  // Mounted: the launcher can stop listening, this handles Ctrl/⌘+K and the search button from here.
+  useEffect(() => onReady?.(), [onReady]);
 
   // Ctrl/⌘+K anywhere on the public site (the admin has its own Ctrl/⌘+K search).
   useEffect(() => {

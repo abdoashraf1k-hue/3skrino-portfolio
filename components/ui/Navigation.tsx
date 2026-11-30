@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useSpring } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -9,13 +9,16 @@ import NavTools from "@/components/ui/NavTools";
 import RoleCycler from "@/components/ui/RoleCycler";
 import SocialLinks from "@/components/ui/SocialLinks";
 import { navLinks, site } from "@/data/site";
+import { cachedScrollY } from "@/lib/scroll-y";
+import { useSectionFrame } from "@/lib/sections";
 import { cn, EASE_OUT, pad } from "@/lib/utils";
 
 function subscribeScroll(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
   return () => window.removeEventListener("scroll", onChange);
 }
-const getScrolled = () => window.scrollY > 40;
+// The shared per-scroll-event value: reading window.scrollY here forced a layout on every scroll event.
+const getScrolled = () => cachedScrollY() > 40;
 const getScrolledServer = () => false;
 
 // "Is the page actively scrolling?" — true while scroll events keep arriving.
@@ -50,8 +53,10 @@ export default function Navigation() {
   const isScrolling = useSyncExternalStore(subscribeScrolling, getScrolling, getScrolledServer);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+  // Same spring as before, fed from the shared per-frame page progress (lib/sections) instead of
+  // framer's own useScroll, which measured the page on every frame.
+  const progress = useSpring(0, { stiffness: 200, damping: 40, restDelta: 0.001 });
+  useSectionFrame((f) => progress.set(f.page));
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 

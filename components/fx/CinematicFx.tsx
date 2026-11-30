@@ -19,6 +19,7 @@ import {
 import { gsap } from "@/lib/gsap";
 import { useMediaQuery } from "@/lib/hooks";
 import { getLenis } from "@/lib/scroll";
+import { cachedScrollY, cachedViewportHeight } from "@/lib/scroll-y";
 import { LutDefs, lutFilter } from "./lut";
 import { readSoundPref } from "@/lib/sound";
 import { playUiSound } from "@/lib/ui-sound";
@@ -562,7 +563,36 @@ function TimeRemapFx() {
   const on = effectOn(c, "timeRemap");
   const { strength } = c.effects.timeRemap;
   const reduced = useReduced();
+  const pathname = usePathname();
   const base = useRef<number | null>(null);
+  // Section tops in page coordinates, re-measured only when the layout changes, so the per-frame
+  // callback below does arithmetic instead of querying the DOM and forcing a layout every frame.
+  const tops = useRef<number[]>([]);
+  // It retunes Lenis' wheel smoothing, so it has nothing to do on touch-only devices (Lenis leaves
+  // touch scrolling native there): skip the per-frame work entirely.
+  const wheel = useMediaQuery("(any-pointer: fine)");
+  const active = on && !reduced && wheel;
+
+  useEffect(() => {
+    if (!active) return;
+    let queued = 0;
+    const measure = () => {
+      queued = 0;
+      tops.current = Array.from(document.querySelectorAll<HTMLElement>("[data-fx-section]"), (el) => el.getBoundingClientRect().top + window.scrollY);
+    };
+    const schedule = () => {
+      if (!queued) queued = requestAnimationFrame(measure);
+    };
+    measure();
+    const ro = new ResizeObserver(schedule);
+    ro.observe(document.body);
+    window.addEventListener("resize", schedule);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(queued);
+    };
+  }, [active, pathname]);
 
   useScrollVelocity((v) => {
     const lenis = getLenis();
@@ -571,20 +601,21 @@ function TimeRemapFx() {
     // Fast scrolling → snappier (speeds up); near a section's start → slower (the "ramp" into a cut).
     const speed = Math.min(1, Math.abs(v) / 40);
     let near = 0;
-    for (const el of document.querySelectorAll<HTMLElement>("[data-fx-section]")) {
-      const top = el.getBoundingClientRect().top;
-      const d = Math.abs(top - window.innerHeight * 0.3) / window.innerHeight;
+    const y = cachedScrollY();
+    const vh = cachedViewportHeight();
+    for (const pageTop of tops.current) {
+      const d = Math.abs(pageTop - y - vh * 0.3) / vh;
       near = Math.max(near, 1 - Math.min(1, d / 0.18));
     }
     const lerp = base.current * (1 + strength * 1.6 * speed) * (1 - strength * 0.45 * near);
     lenis.options.lerp = Math.min(0.3, Math.max(0.02, lerp));
-  }, on && !reduced);
+  }, active);
 
   useEffect(() => {
-    if (on && !reduced) return;
+    if (active) return;
     const lenis = getLenis();
     if (lenis && base.current !== null) lenis.options.lerp = base.current;
-  }, [on, reduced]);
+  }, [active]);
   return null;
 }
 

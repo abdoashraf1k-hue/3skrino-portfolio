@@ -55,6 +55,9 @@ export default function Cursor() {
 
     // Ring lerps behind the pointer; each trail dot chases the one before it.
     const tick = () => {
+      // Settled on the pointer (and the trail on the ring): nothing moves, so no style writes this frame.
+      const last = trailPos[trailPos.length - 1] ?? ringPos;
+      if (Math.abs(mouse.x - ringPos.x) < 0.05 && Math.abs(mouse.y - ringPos.y) < 0.05 && Math.abs(mouse.x - last.x) < 0.05 && Math.abs(mouse.y - last.y) < 0.05) return;
       ringPos.x += (mouse.x - ringPos.x) * 0.2;
       ringPos.y += (mouse.y - ringPos.y) * 0.2;
       gsap.set(ring, { x: ringPos.x, y: ringPos.y });

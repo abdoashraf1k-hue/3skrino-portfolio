@@ -6,6 +6,7 @@ import { navLinks } from "@/data/site";
 import { useNumbers } from "@/lib/brand";
 import { useMediaQuery } from "@/lib/hooks";
 import { useBrandConfig, isPreviewFrame } from "@/lib/live-config";
+import { cachedScrollY } from "@/lib/scroll-y";
 
 /**
  * The interactions that make the site recognisably 3SKRINO — each one a
@@ -87,10 +88,15 @@ function ScrollTimecode({ fps }: { fps: number }) {
     const draw = () => {
       raf = 0;
       // One frame per 8px of scroll: a full page reads like a short scene.
-      const frames = Math.floor(window.scrollY / 8);
+      const frames = Math.floor(cachedScrollY() / 8);
       const ff = frames % fps;
       const s = Math.floor(frames / fps);
-      el.textContent = `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}:${two(ff)}`;
+      const text = `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}:${two(ff)}`;
+      // Rewrite the existing text node (textContent would swap in a new node every frame).
+      const node = el.firstChild;
+      if (node?.nodeType === Node.TEXT_NODE) {
+        if (node.nodeValue !== text) node.nodeValue = text;
+      } else el.textContent = text;
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(draw);

@@ -3,13 +3,14 @@ import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
 import { Anton, Archivo_Black, Bebas_Neue, Inter, JetBrains_Mono, Oswald } from "next/font/google";
 import AnalyticsListener from "@/components/ui/AnalyticsListener";
-import CommandPalette from "@/components/ui/CommandPalette";
 import Cursor from "@/components/ui/Cursor";
 import FxRoot from "@/components/fx/FxRoot";
 import Footer from "@/components/ui/Footer";
 import GlobalWatermark from "@/components/ui/GlobalWatermark";
 import Grain from "@/components/ui/Grain";
 import Navigation from "@/components/ui/Navigation";
+import PaletteLauncher from "@/components/ui/PaletteLauncher";
+import OffscreenPause from "@/components/ui/OffscreenPause";
 import PageTransition from "@/components/ui/PageTransition";
 import PwaManager from "@/components/ui/PwaManager";
 import ScrollTop from "@/components/ui/ScrollTop";
@@ -102,12 +103,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Navigation />
             <main>{children}</main>
             <Footer />
-            <CommandPalette />
+            <PaletteLauncher />
             <PwaManager />
             <SectionRail />
             <ScrollTop />
             <GlobalWatermark />
             <SignatureMoments />
+            <OffscreenPause />
           </PageTransition>
         </SmoothScroll>
         <AnalyticsListener />

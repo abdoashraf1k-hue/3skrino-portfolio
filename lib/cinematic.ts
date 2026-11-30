@@ -4,6 +4,8 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { DEFAULT_CINEMATIC, defaultScope, EXPERIMENT_EFFECT } from "@/data/cinematic-defaults";
 import type { CinematicConfig, EffectId, ScopeRule, SectionId, SoundName } from "@/data/site-config";
 import { useSiteConfig } from "@/lib/live-config";
+import { createBoxCache } from "@/lib/page-boxes";
+import { cachedScrollY, cachedViewportHeight } from "@/lib/scroll-y";
 
 /**
  * Runtime side of the cinematic toolbox (admin → Effects / Experiment Lab /
@@ -35,20 +37,22 @@ const SERVER_VIEW: ViewportState = { inHero: true, section: null };
 let view: ViewportState = SERVER_VIEW;
 const viewListeners = new Set<() => void>();
 let viewRaf = 0;
+// The hero and the home sections, measured when the layout changes rather than on every scrolled frame.
+const viewBoxes = createBoxCache(() => [document.getElementById("home"), ...document.querySelectorAll<HTMLElement>("[data-fx-section]")].filter((el): el is HTMLElement => el !== null));
 
 function measureView() {
   viewRaf = 0;
-  const mid = window.innerHeight / 2;
-  const hero = document.getElementById("home");
-  const r = hero?.getBoundingClientRect();
+  const mid = cachedViewportHeight() / 2;
   // The hero counts while it still covers the middle of the screen.
-  const inHero = r ? r.top <= mid && r.bottom > mid : false;
+  let inHero = false;
   let section: SectionId | null = null;
-  for (const el of document.querySelectorAll<HTMLElement>("[data-fx-section]")) {
-    const b = el.getBoundingClientRect();
-    if (b.top <= mid && b.bottom > mid) {
-      section = el.dataset.fxSection as SectionId;
-      break;
+  for (const box of viewBoxes.get()) {
+    const b = viewBoxes.view(box);
+    const covers = b.top <= mid && b.bottom > mid;
+    if (box.el.id === "home" && !box.el.dataset.fxSection) {
+      inHero = covers;
+    } else if (covers && section === null) {
+      section = box.el.dataset.fxSection as SectionId;
     }
   }
   if (inHero !== view.inHero || section !== view.section) {
@@ -85,7 +89,9 @@ export function useViewport(): ViewportState {
 
 /** Re-measure now (e.g. after a route change swapped the sections). */
 export function refreshViewport(): void {
-  if (typeof window !== "undefined") scheduleView();
+  if (typeof window === "undefined") return;
+  viewBoxes.invalidate();
+  scheduleView();
 }
 
 export function ruleActive(rule: ScopeRule, v: ViewportState): boolean {
@@ -123,7 +129,7 @@ const PARK_AFTER = 40;
 // The loop only runs while the page is moving: a scroll event (native or Lenis) wakes it, and
 // it parks itself once the page has been still for PARK_AFTER frames — an idle page costs nothing.
 function velocityLoop(t: number) {
-  const y = window.scrollY;
+  const y = cachedScrollY();
   const dt = lastT ? Math.max(1, t - lastT) : 16.7;
   // Normalised to a 60fps frame so thresholds read the same on 120Hz screens.
   const v = ((y - lastY) / dt) * 16.7;
@@ -136,7 +142,7 @@ function velocityLoop(t: number) {
 
 function wakeVelocity() {
   if (velRaf || !velocityListeners.size) return;
-  lastY = window.scrollY;
+  lastY = cachedScrollY();
   lastT = 0;
   stillFrames = 0;
   velRaf = requestAnimationFrame(velocityLoop);

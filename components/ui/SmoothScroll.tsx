@@ -32,6 +32,27 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // While the wheel is turning, cards sliding under a resting pointer each started their hover
+  // transitions (zoom, glow, light sweep) and the custom cursor and sounds reacted to each one, every
+  // frame of the scroll. Hover is held off until the wheel has been still for 150ms; then the card
+  // under the pointer lights up as usual. Mouse wheels only: touch has no hover to hold.
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const root = document.documentElement;
+    let timer = 0;
+    const onWheel = () => {
+      if (!("wheeling" in root.dataset)) root.dataset.wheeling = "";
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => delete root.dataset.wheeling, 150);
+    };
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.clearTimeout(timer);
+      delete root.dataset.wheeling;
+    };
+  }, []);
+
   // Reset scroll + recalc triggers on route change.
   useEffect(() => {
     lenisRef.current?.scrollTo(0, { immediate: true });

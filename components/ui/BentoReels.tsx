@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import BentoGrid from "@/components/ui/BentoGrid";
 import Placeholder from "@/components/ui/Placeholder";
 import ProjectBadges from "@/components/ui/ProjectBadges";
 import type { Reel } from "@/data/projects";
+import { afterHoverIntent } from "@/lib/hover-intent";
 import { cn } from "@/lib/utils";
 import { playbackUrl } from "@/lib/video/urls";
 
@@ -40,12 +41,19 @@ function ReelTile({ reel, index, big, onOpen }: { reel: Reel; index: number; big
   const [previewMounted, setPreviewMounted] = useState(false);
   const [playing, setPlaying] = useState(false);
 
+  // Starts once the pointer rests on the tile and the page isn't scrolling (lib/hover-intent).
+  const cancelIntent = useRef<() => void>(() => {});
+  useEffect(() => () => cancelIntent.current(), []);
   const onEnter = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse" || !canHover() || !reel.videoUrl) return;
-    if (!previewMounted) setPreviewMounted(true);
-    else void videoRef.current?.play().catch(() => undefined);
+    cancelIntent.current();
+    cancelIntent.current = afterHoverIntent(() => {
+      if (!previewMounted) setPreviewMounted(true);
+      else void videoRef.current?.play().catch(() => undefined);
+    });
   };
   const onLeave = () => {
+    cancelIntent.current();
     const v = videoRef.current;
     if (v) {
       v.pause();

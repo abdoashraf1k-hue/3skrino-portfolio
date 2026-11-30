@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import type { CSSProperties, PointerEvent, ReactNode } from "react";
+import type { CSSProperties, PointerEvent, ReactNode, TransitionEvent } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { useSectionInfo } from "@/components/ui/SectionContext";
 import type { BentoPattern } from "@/data/site-config";
@@ -194,6 +194,8 @@ function setTilt(el: HTMLElement, rx: number, ry: number, gx = 50, gy = 50) {
 function TiltTile({ big, className, children }: { big: boolean; className?: string; children: ReactNode }) {
   const onEnter = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse" || !canHover()) return;
+    // [data-tilt] turns the 3D transform (and its layer) on; it's dropped again once the tile is flat.
+    e.currentTarget.dataset.tilt = "";
     e.currentTarget.dataset.tilting = "";
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -209,12 +211,18 @@ function TiltTile({ big, className, children }: { big: boolean; className?: stri
     delete e.currentTarget.dataset.tilting;
     setTilt(e.currentTarget, 0, 0);
   };
+  // Eased back flat: back to a plain, unpromoted tile (identical pixels, one less compositor layer).
+  const onSettled = (e: TransitionEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    if (e.target === el && e.propertyName === "transform" && !("tilting" in el.dataset)) delete el.dataset.tilt;
+  };
 
   return (
     <div
       onPointerEnter={onEnter}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
+      onTransitionEnd={onSettled}
       className={cn("bento-tilt group/tile relative size-full overflow-hidden", className)}
     >
       {children}
@@ -290,7 +298,7 @@ export default function BentoGrid({
   return (
     <div className={gridClass} style={style}>
       {items.map((item, i) => (
-        <Reveal key={item.id} className={tileClass(item, sizes[i], pattern)}>
+        <Reveal key={item.id} className={cn("bento-cell", tileClass(item, sizes[i], pattern))}>
           {tile(item, i)}
         </Reveal>
       ))}
