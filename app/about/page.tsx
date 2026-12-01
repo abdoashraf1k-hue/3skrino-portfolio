@@ -8,7 +8,7 @@ import { CONTAINER, pad } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: "9+ years of cutting — the story and services behind 3SKRINO.",
+  description: "8+ years of cutting — the story and services behind 3SKRINO.",
   path: "/about",
 });
 
