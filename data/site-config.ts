@@ -263,13 +263,13 @@ export const siteConfig: SiteConfig = {
   },
   content: {
     siteTitle: "3SKRINO — Video Editor & Content Creator",
-    siteDescription: "3SKRINO is a Cairo-based senior video editor and content creator with 9+ years cutting brand films, commercials, social reels and AI-driven visuals.",
+    siteDescription: "3SKRINO is a Cairo-based senior video editor and content creator with 8+ years cutting brand films, commercials, social reels and AI-driven visuals.",
     tagline: ".",
     email: "abdoashraf1k@gmail.com",
     location: "Cairo",
     role: "Senior Video Editor & Content Creator",
     aboutParagraphs: [
-      "I'm a senior video editor and content creator with more than nine years behind the timeline — shaping brand films, commercials and social content for clients across the Middle East and beyond.",
+      "I'm a senior video editor and content creator with more than eight years behind the timeline — shaping brand films, commercials and social content for clients across the Middle East and beyond.",
       "My work moves between fields: sports and automotive, fashion and food, real estate, corporate storytelling and lifestyle. Different worlds, same obsession — rhythm, clarity and the frame that makes people stop scrolling.",
       "I run as a one-man studio. Edit, color, motion, sound and delivery under one roof, which means fewer handoffs, faster turnarounds and a single point of view from first assembly to final export.",
     ],
@@ -277,7 +277,7 @@ export const siteConfig: SiteConfig = {
     stats: [
       { value: "10M+", label: "Views" },
       { value: "50+", label: "Clients" },
-      { value: "9+", label: "Years" },
+      { value: "8+", label: "Years" },
     ],
     socials: [{ label: "Instagram", href: "https://instagram.com/3skrino" }],
     ogImage: "",
