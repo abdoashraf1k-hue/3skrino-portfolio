@@ -30,7 +30,7 @@ export default function About({ index: indexProp = "" }: { index?: string }) {
               {index && <>({index}) </>}About
             </p>
             <h2 className="type-display text-[clamp(3.25rem,8vw,8rem)] leading-[0.88]">
-              <span className="block">9+ Years</span>
+              <span className="block">8+ Years</span>
               <span className="block">
                 of <span className="pr-[0.06em] italic text-accent">cutting.</span>
               </span>
