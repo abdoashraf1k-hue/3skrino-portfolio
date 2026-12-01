@@ -269,7 +269,7 @@ export const siteConfig: SiteConfig = {
     location: "Cairo",
     role: "Senior Video Editor & Content Creator",
     aboutParagraphs: [
-      "I'm a senior video editor and content creator with more than eight years behind the timeline — shaping brand films, commercials and social content for clients across the Middle East and beyond.",
+      "I'm a senior video editor and content creator with more than eight years behind the timeline, five of them professionally — shaping brand films, commercials and social content for clients across the Middle East and beyond.",
       "My work moves between fields: sports and automotive, fashion and food, real estate, corporate storytelling and lifestyle. Different worlds, same obsession — rhythm, clarity and the frame that makes people stop scrolling.",
       "I run as a one-man studio. Edit, color, motion, sound and delivery under one roof, which means fewer handoffs, faster turnarounds and a single point of view from first assembly to final export.",
     ],
