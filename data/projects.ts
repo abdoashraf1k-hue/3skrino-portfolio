@@ -188,7 +188,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792620840835-v970h3e34lqr.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696501968-fwlkwwxhxb2j.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533388/thumb-al-ahly-vs-miami-one-world-tours.jpg",
     filmed: false,
     directed: false,
     edited: true,
