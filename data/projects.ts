@@ -75,9 +75,10 @@ export const projects: Project[] = [
     tools: ["HIGGSFIELD", "Premiere Pro", "After Effects"],
     duration: "00:18",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792620417377-y8v0z0998y3i.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792620417377-y8v0z0998y3i.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696371907-o0f00nti3qow.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696371907-o0f00nti3qow.jpg",
     filmed: false,
     directed: true,
     edited: true,
