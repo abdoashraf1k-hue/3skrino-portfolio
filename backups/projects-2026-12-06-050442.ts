@@ -188,7 +188,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792620840835-v970h3e34lqr.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696501968-fwlkwwxhxb2j.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533388/thumb-al-ahly-vs-miami-one-world-tours.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792620969630-omcx1czjinss.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696411761-ry32ila1tw4a.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533391/thumb-2025-recap-one-world-tours.jpg",
     filmed: false,
     directed: true,
     edited: true,
@@ -233,7 +233,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872476392-32ik9u5yh2dy.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696420587-vlasv3vmq647.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533393/thumb-frogz-edition.jpg",
     featured: true,
     filmed: false,
     directed: true,
@@ -278,8 +278,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792621657970-geka2tcfhtrq.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696193268-00bzxwfvkrr9.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533396/thumb-waw-designs.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -301,7 +300,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872535189-ifp0aodfg9wn.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696429191-kynmo0xflllg.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533399/thumb-downtown-mall.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -323,7 +322,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792854590506-b14lm452alw9.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696438746-l6b03gus5y5o.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533402/thumb-tagoury-house.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -344,8 +343,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791330938180-hmui87lx6h5i.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696447260-jzgc5hf50x5j.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533406/thumb-ariika.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -367,7 +365,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791331499669-x66u5298e2dl.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696456358-qtw8kpcfu3mv.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533409/thumb-one-world-tours.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -389,7 +387,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791331667567-938fxcdz1w9e.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696464991-iuiulw7ijv7m.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533413/thumb-tokyo-x-one-world-tours.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -411,7 +409,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791331942618-ee50815c4msv.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696474337-o1ms8jk876ev.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533416/thumb-2024-recap-one-world-tours.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -432,8 +430,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792621795994-87f30afrteo1.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696483214-qoxtzqufgizt.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533420/thumb-d-store.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -455,7 +452,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792853356686-kbrj7z3h45r3.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696510060-tgwdv78dmnih.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533423/thumb-mint-x-riseup.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -476,8 +473,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792854292464-579rxx13vqy1.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696519727-97rsqor9143n.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533426/thumb-nespresso.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -499,7 +495,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792854505233-8ggz2jvtkjza.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696526183-hke198av2tt6.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533429/thumb-noun-furniture.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -521,7 +517,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792870957682-gj0rk3dcijon.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696533503-kx33jy2twzrz.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533432/thumb-motorsports-festival.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -542,8 +538,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871117790-0hiiq4985td3.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696540729-7owgf71dqk99.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533435/thumb-nevermind.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -565,7 +560,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871211354-yljtmuq73xcs.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696548107-d6yaqecomii4.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533438/thumb-2023-recap-one-world-tours.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -586,8 +581,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871333214-rgvkyw2trz17.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696555408-uudrfi6knfm5.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533441/thumb-china.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -608,8 +602,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871410726-9yno0r911vk9.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696567012-0r8xk81o063z.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533444/thumb-redbull.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -631,7 +624,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871559675-mv868tbztf2j.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696574471-fdonfippj4ac.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533446/thumb-qadya004-recap.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -652,8 +645,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871679308-0h1mb13ktydy.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696582081-p97r9mive69o.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533450/thumb-qadya-005.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -696,8 +688,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871977254-ubisuylvrb22.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696589031-m42n9bsrkdvr.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533453/thumb-qadya.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -741,7 +732,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872315066-hudc338sfe80.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696597139-po43uw56latp.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533457/thumb-nissan-qashqai.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -762,8 +753,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872629370-yx025xeknnsk.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696605005-s6bperolmgvw.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533460/thumb-burberry.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -785,7 +775,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872743603-bi6h69kkae5k.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696612500-odmvoe00l8gx.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533463/thumb-black-friday.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -806,8 +796,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1793019163200-qelworx0wkpx.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696621487-pssy79v2rspy.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533466/thumb-blend.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -828,8 +817,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1793019254026-7hii6rs0eb02.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696628874-1tfaeroavvls.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533469/thumb-flore.jpg",
     filmed: true,
     directed: false,
     edited: true,
@@ -851,7 +839,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1793019304581-6bx38ci6ffbo.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696635873-h1ohbz82ijvv.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533472/thumb-ramadan-campaign-downtown.jpg",
     featured: true,
     filmed: true,
     directed: true,
@@ -873,8 +861,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1793019678819-4hwe9jxqay0u.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696643835-v8petnvrm2vg.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533475/thumb-naga-homme.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -896,7 +883,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1793019806802-x5xss89rgpym.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696651138-5mmpqpwd4tqn.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533478/thumb-waste-your-time-in-downtown.jpg",
     filmed: true,
     directed: true,
     edited: true,

@@ -904,8 +904,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1793021048363-z670thheiflh.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696658544-sxbqnfgyuvm1.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533481/thumb-adidas.jpg",
     filmed: true,
     directed: true,
     edited: true,
