@@ -452,7 +452,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792853356686-kbrj7z3h45r3.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696510060-tgwdv78dmnih.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533423/thumb-mint-x-riseup.jpg",
     filmed: true,
     directed: true,
     edited: true,
