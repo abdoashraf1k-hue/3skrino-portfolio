@@ -228,7 +228,8 @@ export const projects: Project[] = [
     tools: ["Runway"],
     duration: "00:32",
     description: "",
-    videoUrl: "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872476392-32ik9u5yh2dy.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872476392-32ik9u5yh2dy.mp4",
     thumbnail:
       "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696420587-vlasv3vmq647.jpg",
     featured: true,
@@ -756,7 +757,8 @@ export const projects: Project[] = [
     tools: [],
     duration: "01:00",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792872743603-bi6h69kkae5k.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872743603-bi6h69kkae5k.mp4",
     thumbnail:
       "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696612500-odmvoe00l8gx.jpg",
     filmed: true,
