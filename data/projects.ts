@@ -122,7 +122,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792622110245-i915hxfhza2y.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696388706-ifve6vrdnuev.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533382/thumb-downtown-mall-marathon.jpg",
     featured: true,
     filmed: false,
     directed: false,
