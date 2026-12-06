@@ -278,9 +278,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro"],
     duration: "00:30",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792621657970-geka2tcfhtrq.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792621657970-geka2tcfhtrq.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696193268-00bzxwfvkrr9.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696193268-00bzxwfvkrr9.jpg",
     filmed: true,
     directed: true,
     edited: true,
