@@ -322,7 +322,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792854590506-b14lm452alw9.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696438746-l6b03gus5y5o.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533402/thumb-tagoury-house.jpg",
     filmed: true,
     directed: true,
     edited: true,
