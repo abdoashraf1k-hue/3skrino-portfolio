@@ -410,9 +410,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro", "After Effects"],
     duration: "01:03",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1791331942618-ee50815c4msv.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791331942618-ee50815c4msv.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696474337-o1ms8jk876ev.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696474337-o1ms8jk876ev.jpg",
     filmed: false,
     directed: false,
     edited: true,
