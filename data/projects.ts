@@ -498,9 +498,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:30",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792854505233-8ggz2jvtkjza.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792854505233-8ggz2jvtkjza.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696526183-hke198av2tt6.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696526183-hke198av2tt6.jpg",
     filmed: true,
     directed: true,
     edited: true,
