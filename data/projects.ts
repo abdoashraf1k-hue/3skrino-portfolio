@@ -343,8 +343,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791330938180-hmui87lx6h5i.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696447260-jzgc5hf50x5j.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533406/thumb-ariika.jpg",
     filmed: true,
     directed: true,
     edited: true,
