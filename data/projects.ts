@@ -581,8 +581,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871333214-rgvkyw2trz17.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696555408-uudrfi6knfm5.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533441/thumb-china.jpg",
     filmed: false,
     directed: false,
     edited: true,
