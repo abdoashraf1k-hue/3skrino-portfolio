@@ -839,7 +839,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1793019304581-6bx38ci6ffbo.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696635873-h1ohbz82ijvv.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533472/thumb-ramadan-campaign-downtown.jpg",
     featured: true,
     filmed: true,
     directed: true,
