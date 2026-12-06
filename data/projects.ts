@@ -409,7 +409,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791331942618-ee50815c4msv.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696474337-o1ms8jk876ev.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533416/thumb-2024-recap-one-world-tours.jpg",
     filmed: false,
     directed: false,
     edited: true,
