@@ -517,7 +517,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792870957682-gj0rk3dcijon.mp4",
     thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696533503-kx33jy2twzrz.jpg",
+      "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533432/thumb-motorsports-festival.jpg",
     filmed: false,
     directed: false,
     edited: true,
