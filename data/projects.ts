@@ -186,7 +186,7 @@ export const projects: Project[] = [
     duration: "00:32",
     description: "",
     videoUrl:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792620840835-v970h3e34lqr.mp4",
+      "/v1080/2-al-ahly-v1080.mp4",
     thumbnail:
       "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533388/thumb-al-ahly-vs-miami-one-world-tours.jpg",
     filmed: false,
