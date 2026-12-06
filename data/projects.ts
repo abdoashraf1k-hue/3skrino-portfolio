@@ -278,8 +278,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792621657970-geka2tcfhtrq.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696193268-00bzxwfvkrr9.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533396/thumb-waw-designs.jpg",
     filmed: true,
     directed: true,
     edited: true,
