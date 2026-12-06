@@ -55,7 +55,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://res.cloudinary.com/gnstqf5t/video/upload/v1790767671/q9n1asudfeuqslxakb9z.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696359050-7963rh8oipbs.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696359050-7963rh8oipbs.jpg",
     featured: true,
     filmed: true,
     directed: true,
@@ -75,9 +75,10 @@ export const projects: Project[] = [
     tools: ["HIGGSFIELD", "Premiere Pro", "After Effects"],
     duration: "00:18",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792620417377-y8v0z0998y3i.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792620417377-y8v0z0998y3i.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696371907-o0f00nti3qow.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696371907-o0f00nti3qow.jpg",
     filmed: false,
     directed: true,
     edited: true,
@@ -100,7 +101,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://res.cloudinary.com/gnstqf5t/video/upload/v1790767326/fevtvnuij6xh1lgtx0h6.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696379584-boos5c1e88qa.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696379584-boos5c1e88qa.jpg",
     featured: true,
     filmed: true,
     directed: true,
@@ -119,9 +120,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro"],
     duration: "01:42",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792622110245-i915hxfhza2y.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792622110245-i915hxfhza2y.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696388706-ifve6vrdnuev.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696388706-ifve6vrdnuev.jpg",
     featured: true,
     filmed: false,
     directed: false,
@@ -166,7 +168,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://res.cloudinary.com/gnstqf5t/video/upload/v1790767481/ywy46evz68uqpfjrwmyx.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696397328-1omm3avjsr6o.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696397328-1omm3avjsr6o.jpg",
     featured: true,
     filmed: false,
     directed: false,
@@ -185,9 +187,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro"],
     duration: "00:32",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792620840835-v970h3e34lqr.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792620840835-v970h3e34lqr.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696501968-fwlkwwxhxb2j.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696501968-fwlkwwxhxb2j.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -206,9 +209,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro", "After Effects"],
     duration: "00:55",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792620969630-omcx1czjinss.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792620969630-omcx1czjinss.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696411761-ry32ila1tw4a.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696411761-ry32ila1tw4a.jpg",
     filmed: false,
     directed: true,
     edited: true,
@@ -228,9 +232,10 @@ export const projects: Project[] = [
     tools: ["Runway"],
     duration: "00:32",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792872476392-32ik9u5yh2dy.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872476392-32ik9u5yh2dy.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696420587-vlasv3vmq647.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696420587-vlasv3vmq647.jpg",
     featured: true,
     filmed: false,
     directed: true,
@@ -254,7 +259,7 @@ export const projects: Project[] = [
     videoUrl:
       "https://ugluqj98dbjzamqi.public.blob.vercel-storage.com/videos/1791288011776-63240552-62dd-41b6-871b-f642d30a957a.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1792625146392-kj2f6n6eqeu7.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1792625146392-kj2f6n6eqeu7.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -273,9 +278,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro"],
     duration: "00:30",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792621657970-geka2tcfhtrq.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792621657970-geka2tcfhtrq.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696193268-00bzxwfvkrr9.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696193268-00bzxwfvkrr9.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -294,9 +300,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:36",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792872535189-ifp0aodfg9wn.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872535189-ifp0aodfg9wn.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696429191-kynmo0xflllg.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696429191-kynmo0xflllg.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -315,9 +322,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:31",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792854590506-b14lm452alw9.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792854590506-b14lm452alw9.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696438746-l6b03gus5y5o.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696438746-l6b03gus5y5o.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -336,9 +344,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro"],
     duration: "00:36",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1791330938180-hmui87lx6h5i.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791330938180-hmui87lx6h5i.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696447260-jzgc5hf50x5j.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696447260-jzgc5hf50x5j.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -357,9 +366,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:34",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1791331499669-x66u5298e2dl.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791331499669-x66u5298e2dl.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696456358-qtw8kpcfu3mv.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696456358-qtw8kpcfu3mv.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -378,9 +388,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:31",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1791331667567-938fxcdz1w9e.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791331667567-938fxcdz1w9e.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696464991-iuiulw7ijv7m.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696464991-iuiulw7ijv7m.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -399,9 +410,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro", "After Effects"],
     duration: "01:03",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1791331942618-ee50815c4msv.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1791331942618-ee50815c4msv.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696474337-o1ms8jk876ev.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696474337-o1ms8jk876ev.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -420,9 +432,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro"],
     duration: "00:45",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792621795994-87f30afrteo1.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792621795994-87f30afrteo1.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696483214-qoxtzqufgizt.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696483214-qoxtzqufgizt.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -441,9 +454,10 @@ export const projects: Project[] = [
     tools: ["Premiere Pro"],
     duration: "00:23",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792853356686-kbrj7z3h45r3.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792853356686-kbrj7z3h45r3.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696510060-tgwdv78dmnih.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696510060-tgwdv78dmnih.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -462,9 +476,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:45",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792854292464-579rxx13vqy1.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792854292464-579rxx13vqy1.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696519727-97rsqor9143n.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696519727-97rsqor9143n.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -483,9 +498,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:30",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792854505233-8ggz2jvtkjza.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792854505233-8ggz2jvtkjza.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696526183-hke198av2tt6.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696526183-hke198av2tt6.jpg",
     filmed: true,
     directed: true,
     edited: true,
@@ -504,9 +520,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:56",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792870957682-gj0rk3dcijon.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792870957682-gj0rk3dcijon.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696533503-kx33jy2twzrz.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696533503-kx33jy2twzrz.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -525,9 +542,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:24",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792871117790-0hiiq4985td3.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871117790-0hiiq4985td3.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696540729-7owgf71dqk99.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696540729-7owgf71dqk99.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -546,9 +564,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "01:00",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792871211354-yljtmuq73xcs.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871211354-yljtmuq73xcs.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696548107-d6yaqecomii4.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696548107-d6yaqecomii4.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -567,9 +586,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:47",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792871333214-rgvkyw2trz17.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871333214-rgvkyw2trz17.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696555408-uudrfi6knfm5.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696555408-uudrfi6knfm5.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -588,9 +608,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "01:23",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792871410726-9yno0r911vk9.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871410726-9yno0r911vk9.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696567012-0r8xk81o063z.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696567012-0r8xk81o063z.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -609,9 +630,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:41",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792871559675-mv868tbztf2j.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871559675-mv868tbztf2j.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696574471-fdonfippj4ac.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696574471-fdonfippj4ac.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -630,9 +652,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:48",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792871679308-0h1mb13ktydy.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871679308-0h1mb13ktydy.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696582081-p97r9mive69o.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696582081-p97r9mive69o.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -651,9 +674,10 @@ export const projects: Project[] = [
     tools: [],
     duration: "00:31",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792871815196-avjgtc50ta9h.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871815196-avjgtc50ta9h.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1792871878173-4yu3fntr3p3j.jpg",
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1792871878173-4yu3fntr3p3j.jpg",
     filmed: false,
     directed: false,
     edited: true,
@@ -756,7 +780,8 @@ export const projects: Project[] = [
     tools: [],
     duration: "01:00",
     description: "",
-    videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1792872743603-bi6h69kkae5k.mp4",
+    videoUrl:
+      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872743603-bi6h69kkae5k.mp4",
     thumbnail:
       "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696612500-odmvoe00l8gx.jpg",
     filmed: true,
@@ -906,11 +931,11 @@ export const projects: Project[] = [
     description: "",
     videoUrl: "https://3skrino-portfolio.vercel.app/media/videos/1793021098738-eq7t8ehpn38b.mp4",
     thumbnail:
-      "https://3skrino-portfolio.vercel.app/media/thumbnails/1793021248446-gf1lybjkgd6q.jpg",
+      "https://3skrino-portfolio.vercel.app/media/thumbnails/1795696665293-tskj1v0vzbhf.jpg",
     filmed: true,
     directed: true,
     edited: true,
-    thumbnailSource: "auto",
+    thumbnailSource: "manual",
     createdAt: "2026-10-26T13:27:33.840Z",
   },
 ];
