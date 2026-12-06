@@ -165,7 +165,7 @@ export const projects: Project[] = [
     duration: "00:19",
     description: "",
     videoUrl:
-      "https://res.cloudinary.com/gnstqf5t/video/upload/v1790767481/ywy46evz68uqpfjrwmyx.mp4",
+      "https://res.cloudinary.com/gnstqf5t/video/upload/w_1080,c_limit,q_90,f_mp4/v1790767481/ywy46evz68uqpfjrwmyx.mp4",
     thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533385/thumb-lush-mood.jpg",
     featured: true,
     filmed: false,
