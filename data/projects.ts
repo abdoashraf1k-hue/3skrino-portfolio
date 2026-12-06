@@ -538,8 +538,7 @@ export const projects: Project[] = [
     description: "",
     videoUrl:
       "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871117790-0hiiq4985td3.mp4",
-    thumbnail:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/thumbnails/1795696540729-7owgf71dqk99.jpg",
+    thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533435/thumb-nevermind.jpg",
     filmed: false,
     directed: false,
     edited: true,
