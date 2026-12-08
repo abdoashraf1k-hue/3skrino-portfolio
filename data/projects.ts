@@ -687,7 +687,7 @@ export const projects: Project[] = [
     duration: "01:22",
     description: "",
     videoUrl:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871977254-ubisuylvrb22.mp4",
+      "/v1080/1-qadya-1080.mp4",
     thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533453/thumb-qadya.jpg",
     filmed: true,
     directed: true,
