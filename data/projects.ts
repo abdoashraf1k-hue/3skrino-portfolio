@@ -622,7 +622,7 @@ export const projects: Project[] = [
     duration: "00:41",
     description: "",
     videoUrl:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871559675-mv868tbztf2j.mp4",
+      "/v1080/6-qadya004-recap-fs.mp4",
     thumbnail:
       "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533446/thumb-qadya004-recap.jpg",
     filmed: false,
@@ -644,7 +644,7 @@ export const projects: Project[] = [
     duration: "00:48",
     description: "",
     videoUrl:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792871679308-0h1mb13ktydy.mp4",
+      "/v1080/8-qadya005-fs.mp4",
     thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533450/thumb-qadya-005.jpg",
     filmed: false,
     directed: false,
@@ -730,7 +730,7 @@ export const projects: Project[] = [
     duration: "00:22",
     description: "",
     videoUrl:
-      "https://3skrino-b2-proxy.abdoashraf2k.workers.dev/videos/1792872315066-hudc338sfe80.mp4",
+      "/v1080/5-nissan-qashqai-fs.mp4",
     thumbnail:
       "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533457/thumb-nissan-qashqai.jpg",
     filmed: false,
