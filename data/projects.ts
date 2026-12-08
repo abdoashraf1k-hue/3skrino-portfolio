@@ -99,7 +99,7 @@ export const projects: Project[] = [
     duration: "00:28",
     description: "",
     videoUrl:
-      "https://res.cloudinary.com/gnstqf5t/video/upload/v1790767326/fevtvnuij6xh1lgtx0h6.mp4",
+      "/v1080/7-gad-1080.mp4",
     thumbnail: "https://res.cloudinary.com/gnstqf5t/image/upload/v1796533379/thumb-gad.jpg",
     featured: true,
     filmed: true,
