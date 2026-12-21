@@ -235,7 +235,8 @@ export default function ReelsPlayer({ reels, start, onIndex, onClose }: Props) {
                   <ProjectBadges filmed={r.filmed} directed={r.directed} edited={r.edited} className="mb-3" />
                   <p className="type-display text-4xl leading-none">{r.title}</p>
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-white/60">
-                    {r.client} · {r.duration} · ▶ {r.views}
+                    {r.client} · {r.duration}
+                    {r.views ? ` · ▶ ${r.views}` : ""}
                   </p>
                 </div>
 
