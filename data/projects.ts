@@ -938,11 +938,14 @@ export const projects: Project[] = [
 export type Reel = {
   id: string;
   title: string;
-  views: string;
+  /** Real view count, when there is one to show. Nothing invented goes here. */
+  views?: string;
   client: string;
   /** Tailwind aspect class — varied for the masonry layout on /reels */
   aspect: "aspect-[9/16]" | "aspect-[4/5]" | "aspect-[3/4]";
   duration: string;
+  /** The work page this tile opens. */
+  href?: string;
   /** Optional footage for the /reels player; a placeholder plays when empty. */
   videoUrl?: string;
   poster?: string;
@@ -951,16 +954,26 @@ export type Reel = {
   edited?: boolean;
 };
 
-export const reels: Reel[] = [
-  { id: "r1", title: "Match Day", views: "2.4M", client: "Stride", aspect: "aspect-[9/16]", duration: "00:14" },
-  { id: "r2", title: "First Bite", views: "1.1M", client: "Ember Kitchen", aspect: "aspect-[4/5]", duration: "00:22" },
-  { id: "r3", title: "Drop 03", views: "860K", client: "Maison Noor", aspect: "aspect-[9/16]", duration: "00:09" },
-  { id: "r4", title: "Zero to 100", views: "3.2M", client: "Velocity", aspect: "aspect-[3/4]", duration: "00:18" },
-  { id: "r5", title: "Room Tour", views: "540K", client: "Horizon", aspect: "aspect-[9/16]", duration: "00:31" },
-  { id: "r6", title: "AI Morph", views: "1.8M", client: "Self", aspect: "aspect-[4/5]", duration: "00:12" },
-  { id: "r7", title: "Pour Over", views: "720K", client: "Bloom Coffee", aspect: "aspect-[9/16]", duration: "00:16" },
-  { id: "r8", title: "Behind the Cut", views: "410K", client: "Self", aspect: "aspect-[3/4]", duration: "00:27" },
-];
+/**
+ * The reels grid is built from the reel-category projects, so every tile opens a
+ * real work page and the count can never drift from the footage that exists.
+ * No placeholder entries: nothing on the site that is not his own work.
+ */
+export const reels: Reel[] = projects
+  .filter((p) => p.category === "reels")
+  .map((p) => ({
+    id: p.id,
+    title: p.title,
+    client: p.client,
+    duration: p.duration,
+    aspect: "aspect-[9/16]",
+    href: `/work/${p.category}/${p.id}`,
+    poster: p.thumbnail || undefined,
+    videoUrl: p.videoUrl || undefined,
+    filmed: p.filmed,
+    directed: p.directed,
+    edited: p.edited,
+  }));
 
 /** The three cuts. Vertical / horizontal include AI work in that format; AI Cuts collects every AI piece. */
 export const verticalProjects = projects.filter((p) => p.orientation === "vertical");
