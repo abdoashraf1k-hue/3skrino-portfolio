@@ -45,7 +45,7 @@ export default function ReelCard({ reel, index, href = "/vertical-cuts", onOpen,
         <h3 className="type-label text-lg">{reel.title}</h3>
         <p className="mt-1 flex justify-between font-mono text-[10px] uppercase tracking-widest text-muted">
           <span>{reel.client}</span>
-          <span>▶ {reel.views} views</span>
+          {reel.views && <span>▶ {reel.views} views</span>}
         </p>
       </div>
     </div>
