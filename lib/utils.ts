@@ -14,6 +14,9 @@ export function cn(...classes: ClassValue[]): string {
  */
 export function skipImageOptimizer(src: string): boolean {
   if (src.startsWith("https://res.cloudinary.com")) return true;
+  // Cloudflare Worker proxy (3skrino-b2-proxy), the image optimizer rejects its
+  // thumbnails with INVALID_IMAGE_OPTIMIZE_REQUEST, so serve them straight from the worker.
+  if (src.includes(".workers.dev/")) return true;
   if (src.startsWith("/media/")) return true;
   try {
     return new URL(src).pathname.startsWith("/media/");
