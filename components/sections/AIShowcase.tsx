@@ -24,7 +24,7 @@ export default function AIShowcase() {
             </p>
             <div className="flex flex-col gap-8">
               <ul className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-widest text-muted">
-                {["Sora", "Runway", "Kling", "Midjourney", "ElevenLabs", "Higgsfield"].map((tool) => (
+                {["Runway", "Kling", "Midjourney", "ElevenLabs", "Higgsfield"].map((tool) => (
                   <li key={tool} className="border border-line px-3 py-1.5 transition-colors duration-300 hover:border-cat hover:text-cat">
                     {tool}
                   </li>
