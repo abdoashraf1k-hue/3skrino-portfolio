@@ -35,7 +35,6 @@ export const tools = [
   "Figma",
   "Midjourney",
   "Runway",
-  "Sora",
   "Kling",
   "ElevenLabs",
 ];
