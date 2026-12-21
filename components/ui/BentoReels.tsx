@@ -114,7 +114,7 @@ function ReelTile({ reel, index, big, onOpen }: { reel: Reel; index: number; big
         <h3 className={cn("type-label leading-[0.95]", big ? "text-2xl md:text-4xl" : "text-lg")}>{reel.title}</h3>
         <p className="mt-1 flex justify-between gap-3 font-mono text-[10px] uppercase tracking-widest text-muted">
           <span className="truncate">{reel.client}</span>
-          <span className="shrink-0">▶ {reel.views} views</span>
+          {reel.views && <span className="shrink-0">▶ {reel.views} views</span>}
         </p>
       </div>
     </>
@@ -130,7 +130,7 @@ function ReelTile({ reel, index, big, onOpen }: { reel: Reel; index: number; big
     );
   }
   return (
-    <Link href={`/vertical-cuts?view=player&reel=${reel.id}`} {...cat} onPointerEnter={onEnter} onPointerLeave={onLeave} aria-label={`Play ${reel.title}`} className={cls}>
+    <Link href={reel.href ?? `/vertical-cuts?view=player&reel=${reel.id}`} {...cat} onPointerEnter={onEnter} onPointerLeave={onLeave} aria-label={`Play ${reel.title}`} className={cls}>
       {body}
     </Link>
   );
