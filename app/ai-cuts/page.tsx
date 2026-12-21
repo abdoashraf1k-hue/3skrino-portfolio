@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 const process = [
   { title: "Concept", text: "Treatment, references and a shot list — the same prep as a live shoot." },
   { title: "Look dev", text: "Style frames in Midjourney to lock palette, lensing and texture." },
-  { title: "Generation", text: "Hundreds of takes across Sora, Runway, Kling and Higgsfield, curated like dailies." },
+  { title: "Generation", text: "Hundreds of takes across Runway, Kling and Higgsfield, curated like dailies." },
   { title: "Final cut", text: "Edit, grade, sound and AI voice — finished to broadcast standard." },
 ];
 
@@ -35,7 +35,7 @@ export default function AICutsPage() {
           </>
         }
         description="Generated sequences directed like real productions. Generative tools are the camera department — the edit is still where the film is made."
-        meta="Sora / Runway / Kling / Midjourney / Higgsfield / ElevenLabs"
+        meta="Runway / Kling / Midjourney / Higgsfield / ElevenLabs"
       />
 
       <section id="ai" data-section="AI work" className="pb-20 md:pb-28">
